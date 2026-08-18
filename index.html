@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Hi! Thank you for visiting ❤️</title>
+<meta name="description" content="Thank you for visiting from Instagram." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   TOKENS
+   ========================================================= */
+:root{
+  --bg-void: #05060f;
+  --bg-navy: #0a0e27;
+  --red: #dc2626;
+  --red-bright: #ff3b3b;
+  --gold: #f5a524;
+  --ig-purple: #833ab4;
+  --ig-pink: #fd1d1d;
+  --ig-orange: #fcb045;
+  --blue: #3b82f6;
+  --violet: #8b5cf6;
+  --white: #f8fafc;
+
+  --font-display: "Orbitron", "Space Grotesk", sans-serif;
+  --font-body: "Space Grotesk", sans-serif;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html, body{
+  height:100%;
+  overflow-x:hidden;
+  background: var(--bg-void);
+  font-family: var(--font-body);
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   SCENE / 3D STAGE
+   ========================================================= */
+.scene{
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+  perspective: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.bg-base{
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(220,38,38,0.14), transparent 55%),
+    radial-gradient(ellipse at 75% 75%, rgba(59,130,246,0.14), transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(139,92,246,0.12), transparent 60%),
+    linear-gradient(160deg, var(--bg-void) 0%, var(--bg-navy) 55%, #0d0417 100%);
+  z-index: 0;
+}
+
+/* Slow-shifting aurora wash for extra depth and color movement */
+.bg-aurora{
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(253,29,29,0.10), transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(131,58,180,0.12), transparent 42%),
+    radial-gradient(circle at 50% 80%, rgba(59,130,246,0.10), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(252,176,69,0.08), transparent 38%);
+  filter: blur(10px);
+  mix-blend-mode: screen;
+  animation: auroraShift 22s ease-in-out infinite alternate;
+}
+@keyframes auroraShift{
+  0%{ transform: rotate(0deg) scale(1); }
+  100%{ transform: rotate(8deg) scale(1.15); }
+}
+
+/* Starfield */
+.starfield{
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 15%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 25% 60%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1.5px 1.5px at 40% 30%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 55% 75%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 70% 20%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 85% 55%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1.5px 1.5px at 92% 80%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 15% 85%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 60% 10%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 33% 92%, rgba(255,255,255,0.6), transparent);
+  background-repeat: repeat;
+  opacity: 0.6;
+  animation: twinkle 6s ease-in-out infinite;
+}
+@keyframes twinkle{
+  0%, 100%{ opacity: 0.4; }
+  50%{ opacity: 0.75; }
+}
+
+/* Vignette to focus attention toward the card */
+.vignette{
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(2,3,10,0.55) 100%);
+  pointer-events: none;
+}
+
+/* Glowing orbs */
+.orb{
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  z-index: 1;
+  animation: drift 14s ease-in-out infinite;
+}
+.orb-red{
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, var(--red-bright), transparent 70%);
+  top: -8%; left: -6%;
+  animation-delay: 0s;
+}
+.orb-blue{
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, var(--blue), transparent 70%);
+  bottom: -10%; right: -8%;
+  animation-delay: -5s;
+}
+.orb-purple{
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, var(--violet), transparent 70%);
+  top: 40%; left: 50%;
+  transform: translate(-50%,-50%);
+  animation-delay: -9s;
+  opacity: 0.35;
+}
+.orb-pink{
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, var(--ig-pink, #fd1d1d), transparent 70%);
+  bottom: 10%; left: 8%;
+  animation-delay: -3s;
+  opacity: 0.3;
+}
+
+@keyframes drift{
+  0%, 100%{ transform: translate(0,0) scale(1); }
+  50%{ transform: translate(20px,-24px) scale(1.08); }
+}
+
+.light-rays{
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: conic-gradient(from 210deg at 50% 0%,
+    transparent 0deg, rgba(255,255,255,0.05) 8deg, transparent 20deg,
+    transparent 160deg, rgba(255,255,255,0.04) 172deg, transparent 190deg);
+  mix-blend-mode: screen;
+  opacity: 0.6;
+}
+
+.web-lines{
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+/* Abstract energy bolts — evokes cinematic clash without depicting characters */
+.energy-bolts{
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+.bolt{
+  fill: none;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0;
+  filter: drop-shadow(0 0 8px currentColor);
+  animation: boltFlash 5s ease-in-out infinite;
+}
+.bolt-1{ stroke: #7dd3fc; color: #7dd3fc; animation-delay: 0.3s; }
+.bolt-2{ stroke: #ff5a5a; color: #ff5a5a; animation-delay: 2s; }
+.bolt-3{ stroke: #c084fc; color: #c084fc; animation-delay: 3.4s; }
+
+@keyframes boltFlash{
+  0%, 92%, 100%{ opacity: 0; }
+  93%{ opacity: 0.9; }
+  94%{ opacity: 0.15; }
+  95%{ opacity: 0.85; }
+  97%{ opacity: 0; }
+}
+
+/* Shockwave — slow pulsing rings suggesting an energy impact behind the card */
+.shockwave{
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 1px; height: 1px;
+  z-index: 2;
+  pointer-events: none;
+}
+.wave{
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 60px; height: 60px;
+  margin: -30px 0 0 -30px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.18);
+  animation: waveOut 6s ease-out infinite;
+}
+.w1{ animation-delay: 0s; border-color: rgba(255,90,90,0.22); }
+.w2{ animation-delay: 2s; border-color: rgba(120,170,255,0.2); }
+.w3{ animation-delay: 4s; border-color: rgba(196,132,252,0.2); }
+
+@keyframes waveOut{
+  0%{ transform: scale(1); opacity: 0.7; }
+  100%{ transform: scale(14); opacity: 0; }
+}
+
+/* Particles */
+.particles{
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.particle{
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.9), rgba(255,255,255,0));
+  opacity: 0;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{ transform: translateY(0) translateX(0); opacity: 0; }
+  10%{ opacity: var(--p-op, 0.6); }
+  90%{ opacity: var(--p-op, 0.6); }
+  100%{ transform: translateY(-120vh) translateX(var(--drift-x, 20px)); opacity: 0; }
+}
+
+/* =========================================================
+   3D FLOATING GEOMETRY
+   ========================================================= */
+.geo-field{
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  perspective: 1000px;
+}
+
+.geo{
+  position: absolute;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* -- Rings -- */
+.geo-ring{
+  width: 130px; height: 130px;
+}
+.geo-ring.small{ width: 80px; height: 80px; }
+
+.ring-face{
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255,90,90,0.55);
+  box-shadow: 0 0 20px rgba(255,59,59,0.35), inset 0 0 20px rgba(255,59,59,0.15);
+}
+.ring-face.gold{
+  border-color: rgba(245,165,36,0.55);
+  box-shadow: 0 0 20px rgba(245,165,36,0.35), inset 0 0 20px rgba(245,165,36,0.15);
+}
+.ring-back{ transform: rotateY(90deg); }
+
+.geo-1{
+  top: 16%; left: 10%;
+  animation: spinRing1 16s linear infinite, bob1 7s ease-in-out infinite;
+}
+.geo-2{
+  bottom: 14%; right: 12%;
+  animation: spinRing2 20s linear infinite, bob2 8s ease-in-out infinite;
+}
+.geo-6{
+  top: 62%; left: 6%;
+  animation: spinRing1 12s linear infinite reverse, bob2 6s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+@keyframes spinRing1{
+  from{ transform: rotateX(60deg) rotateZ(0deg); }
+  to{ transform: rotateX(60deg) rotateZ(360deg); }
+}
+@keyframes spinRing2{
+  from{ transform: rotateX(-55deg) rotateY(20deg) rotateZ(0deg); }
+  to{ transform: rotateX(-55deg) rotateY(20deg) rotateZ(360deg); }
+}
+
+/* -- Cube -- */
+.geo-cube{
+  width: 60px; height: 60px;
+  top: 22%; right: 16%;
+  animation: spinCube 14s linear infinite, bob1 9s ease-in-out infinite;
+}
+.cube-face{
+  position: absolute;
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg, rgba(139,92,246,0.18), rgba(59,130,246,0.10));
+  border: 1px solid rgba(180,160,255,0.4);
+  box-shadow: inset 0 0 14px rgba(139,92,246,0.2);
+}
+.f-front{ transform: translateZ(30px); }
+.f-back{ transform: translateZ(-30px) rotateY(180deg); }
+.f-right{ transform: rotateY(90deg) translateZ(30px); }
+.f-left{ transform: rotateY(-90deg) translateZ(30px); }
+.f-top{ transform: rotateX(90deg) translateZ(30px); }
+.f-bottom{ transform: rotateX(-90deg) translateZ(30px); }
+
+@keyframes spinCube{
+  from{ transform: rotateX(0deg) rotateY(0deg); }
+  to{ transform: rotateX(360deg) rotateY(360deg); }
+}
+
+/* -- Flat glowing polygons (triangle / diamond) -- */
+.geo-tri, .geo-diamond{
+  width: 70px; height: 70px;
+}
+.geo-tri svg, .geo-diamond svg{
+  width: 100%; height: 100%;
+  filter: drop-shadow(0 0 10px rgba(214,41,118,0.45));
+}
+.geo-tri polygon{
+  fill: rgba(214,41,118,0.12);
+  stroke: rgba(253,110,150,0.6);
+  stroke-width: 2;
+}
+.geo-diamond polygon{
+  fill: rgba(59,130,246,0.12);
+  stroke: rgba(120,170,255,0.6);
+  stroke-width: 2;
+}
+
+.geo-4{
+  bottom: 22%; left: 16%;
+  animation: tumble 15s linear infinite, bob2 7.5s ease-in-out infinite;
+}
+.geo-5{
+  top: 10%; right: 22%;
+  animation: tumble 18s linear infinite reverse, bob1 6.5s ease-in-out infinite;
+}
+.geo-7{
+  bottom: 8%; right: 28%;
+  animation: tumble 13s linear infinite, bob1 8s ease-in-out infinite;
+  opacity: 0.6;
+}
+.geo-tri.small, .geo-diamond.small{ width: 44px; height: 44px; }
+.geo-tri.blue polygon{
+  fill: rgba(59,130,246,0.14);
+  stroke: rgba(125,211,252,0.6);
+}
+
+.geo-8{
+  top: 68%; right: 8%;
+  animation: spinCube 17s linear infinite reverse, bob2 9s ease-in-out infinite;
+  opacity: 0.55;
+}
+.geo-cube.small{ width: 34px; height: 34px; }
+.geo-cube.small .cube-face{ width: 34px; height: 34px; }
+.geo-cube.small .f-front{ transform: translateZ(17px); }
+.geo-cube.small .f-back{ transform: translateZ(-17px) rotateY(180deg); }
+.geo-cube.small .f-right{ transform: rotateY(90deg) translateZ(17px); }
+.geo-cube.small .f-left{ transform: rotateY(-90deg) translateZ(17px); }
+.geo-cube.small .f-top{ transform: rotateX(90deg) translateZ(17px); }
+.geo-cube.small .f-bottom{ transform: rotateX(-90deg) translateZ(17px); }
+
+@keyframes tumble{
+  from{ transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  to{ transform: rotateX(360deg) rotateY(180deg) rotateZ(360deg); }
+}
+
+/* -- Shared gentle bob/drift so nothing feels static -- */
+@keyframes bob1{
+  0%, 100%{ translate: 0 0; }
+  50%{ translate: 6px -18px; }
+}
+@keyframes bob2{
+  0%, 100%{ translate: 0 0; }
+  50%{ translate: -8px 14px; }
+}
+
+@media (max-width: 640px){
+  .geo-field{ opacity: 0.5; }
+  .geo-cube{ width: 40px; height: 40px; }
+  .cube-face{ width: 40px; height: 40px; }
+  .f-front{ transform: translateZ(20px); }
+  .f-back{ transform: translateZ(-20px) rotateY(180deg); }
+  .f-right{ transform: rotateY(90deg) translateZ(20px); }
+  .f-left{ transform: rotateY(-90deg) translateZ(20px); }
+  .f-top{ transform: rotateX(90deg) translateZ(20px); }
+  .f-bottom{ transform: rotateX(-90deg) translateZ(20px); }
+  .geo-ring{ width: 90px; height: 90px; }
+  .geo-tri, .geo-diamond{ width: 50px; height: 50px; }
+}
+
+/* =========================================================
+   HERO SILHOUETTES (generic decorative placeholders)
+   ========================================================= */
+.hero-figure{
+  position: absolute;
+  top: 50%;
+  width: clamp(140px, 22vw, 260px);
+  z-index: 3;
+  transform-style: preserve-3d;
+  transform: translateY(-50%);
+  animation: floatFigure 6s ease-in-out infinite;
+  pointer-events: none;
+}
+.hero-left{ left: clamp(-10px, 2vw, 60px); animation-delay: 0s; }
+.hero-right{ right: clamp(-10px, 2vw, 60px); animation-delay: -3s; }
+
+.hero-svg{ width: 100%; height: auto; display:block; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.55)); }
+
+.hero-glow{
+  position: absolute;
+  inset: -20% -30%;
+  background: radial-gradient(circle, rgba(255,59,59,0.35), transparent 70%);
+  filter: blur(30px);
+  z-index: -1;
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+.hero-glow.gold{
+  background: radial-gradient(circle, rgba(245,165,36,0.35), transparent 70%);
+}
+
+@keyframes floatFigure{
+  0%, 100%{ transform: translateY(-50%) translateZ(0) rotateY(0deg); }
+  50%{ transform: translateY(-56%) translateZ(20px) rotateY(6deg); }
+}
+@keyframes pulseGlow{
+  0%, 100%{ opacity: 0.5; }
+  50%{ opacity: 0.9; }
+}
+
+/* =========================================================
+   MAIN GLASS CARD
+   ========================================================= */
+.card{
+  position: relative;
+  z-index: 5;
+  width: min(90vw, 440px);
+  padding: clamp(28px, 5vw, 44px) clamp(24px, 5vw, 38px);
+  text-align: center;
+  border-radius: 28px;
+  background: rgba(20, 18, 35, 0.45);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow:
+    0 25px 60px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.15),
+    inset 0 0 40px rgba(255,255,255,0.03);
+  transform-style: preserve-3d;
+  animation: cardFloat 7s ease-in-out infinite;
+}
+
+.card-glow{
+  position: absolute;
+  inset: -2px;
+  border-radius: 30px;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--ig-orange), var(--ig-pink), var(--ig-purple), var(--blue));
+  opacity: 0.5;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+  filter: blur(1px);
+}
+
+@keyframes cardFloat{
+  0%, 100%{ transform: translateY(0) translateZ(40px); }
+  50%{ transform: translateY(-10px) translateZ(40px); }
+}
+
+.divider{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 18px 0 14px;
+}
+.divider span{
+  width: 46px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  position: relative;
+}
+.divider span::before{
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ig-pink), var(--ig-orange));
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 8px rgba(253,110,150,0.7);
+}
+
+.kavitha{
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  background: linear-gradient(90deg, #ffd9a0, #ff9ecb, #b39dff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.95;
+  animation: kavithaGlow 4s ease-in-out infinite;
+}
+@keyframes kavithaGlow{
+  0%, 100%{ filter: drop-shadow(0 0 0 transparent); }
+  50%{ filter: drop-shadow(0 0 10px rgba(255,158,203,0.35)); }
+}
+
+.headline{
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3rem, 12vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, var(--ig-orange), var(--ig-pink), var(--ig-purple), var(--blue), var(--ig-orange));
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 5s linear infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes gradientShift{
+  to{ background-position: 300% center; }
+}
+
+.welcome-msg{
+  font-size: clamp(1.15rem, 3.6vw, 1.5rem);
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.heart{ display:inline-block; animation: heartbeat 1.6s ease-in-out infinite; }
+@keyframes heartbeat{
+  0%, 100%{ transform: scale(1); }
+  25%{ transform: scale(1.25); }
+  40%{ transform: scale(1); }
+}
+
+.support-text{
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(248,250,252,0.75);
+  margin-bottom: 6px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 640px){
+  .scene{ padding-top: max(env(safe-area-inset-top), 20px); padding-bottom: max(env(safe-area-inset-bottom), 20px); }
+
+  .hero-figure{ opacity: 0.4; width: clamp(90px, 26vw, 150px); }
+  .hero-left{ left: -30px; }
+  .hero-right{ right: -30px; }
+  .orb{ filter: blur(40px); }
+
+  .card{
+    width: min(92vw, 400px);
+    padding: 26px 20px;
+  }
+  .headline{ font-size: clamp(2.6rem, 14vw, 3.6rem); }
+  .support-text{ font-size: 0.88rem; }
+}
+
+@media (max-width: 400px){
+  .hero-figure{ opacity: 0.28; width: clamp(70px, 22vw, 120px); }
+  .geo-field{ opacity: 0.35; }
+  .energy-bolts{ opacity: 0.6; }
+  .geo-7, .geo-8{ display: none; }
+}
+
+/* Short / landscape viewports: shrink vertical rhythm so the card never
+   gets clipped and stays fully visible without needing to scroll */
+@media (max-height: 620px){
+  .card{ padding: 18px 22px; }
+  .divider{ margin: 10px 0 8px; }
+  .kavitha{ font-size: 0.8rem; line-height: 1.5; }
+  .headline{ font-size: clamp(2.2rem, 9vw, 3rem); margin-bottom: 4px; }
+  .welcome-msg{ font-size: clamp(1rem, 3vw, 1.2rem); margin-bottom: 8px; }
+  .support-text{ font-size: 0.82rem; line-height: 1.4; }
+  .hero-figure{ width: clamp(80px, 16vh, 140px); }
+}
+
+@media (max-height: 620px) and (max-width: 640px){
+  .scene{ padding-top: 16px; padding-bottom: 16px; }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Reduced motion is respected globally in CSS via prefers-reduced-motion -->
+
+<div class="scene" id="scene">
+
+  <!-- ===== BACKGROUND LAYERS ===== -->
+  <div class="bg-base"></div>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="starfield" aria-hidden="true"></div>
+
+  <div class="orb orb-red" aria-hidden="true"></div>
+  <div class="orb orb-blue" aria-hidden="true"></div>
+  <div class="orb orb-purple" aria-hidden="true"></div>
+  <div class="orb orb-pink" aria-hidden="true"></div>
+
+  <div class="light-rays" aria-hidden="true"></div>
+
+  <svg class="web-lines" aria-hidden="true" viewBox="0 0 1200 800" preserveAspectRatio="none">
+    <g stroke="rgba(220,38,38,0.18)" stroke-width="1" fill="none">
+      <path d="M0,0 L400,300 M1200,0 L800,300 M0,800 L400,500 M1200,800 L800,500 M600,0 L600,800" />
+      <circle cx="600" cy="400" r="120" opacity="0.5" />
+      <circle cx="600" cy="400" r="220" opacity="0.35" />
+      <circle cx="600" cy="400" r="340" opacity="0.2" />
+    </g>
+  </svg>
+
+  <!-- ===== ENERGY BOLTS (abstract, non-character) ===== -->
+  <svg class="energy-bolts" aria-hidden="true" viewBox="0 0 1200 800" preserveAspectRatio="none">
+    <polyline class="bolt bolt-1" points="120,40 160,140 110,150 190,280" />
+    <polyline class="bolt bolt-2" points="1080,60 1030,160 1090,170 1010,300" />
+    <polyline class="bolt bolt-3" points="600,700 640,600 590,590 630,480" />
+  </svg>
+
+  <!-- ===== SHOCKWAVE BURST ===== -->
+  <div class="shockwave" aria-hidden="true">
+    <span class="wave w1"></span>
+    <span class="wave w2"></span>
+    <span class="wave w3"></span>
+  </div>
+
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <!-- ===== 3D FLOATING GEOMETRY ===== -->
+  <div class="geo-field" id="geoField" aria-hidden="true">
+
+    <div class="geo geo-ring geo-1">
+      <div class="ring-face ring-front"></div>
+      <div class="ring-face ring-back"></div>
+    </div>
+
+    <div class="geo geo-ring geo-2">
+      <div class="ring-face ring-front gold"></div>
+      <div class="ring-face ring-back gold"></div>
+    </div>
+
+    <div class="geo geo-cube geo-3">
+      <div class="cube-face f-front"></div>
+      <div class="cube-face f-back"></div>
+      <div class="cube-face f-right"></div>
+      <div class="cube-face f-left"></div>
+      <div class="cube-face f-top"></div>
+      <div class="cube-face f-bottom"></div>
+    </div>
+
+    <div class="geo geo-tri geo-4">
+      <svg viewBox="0 0 100 100"><polygon points="50,6 94,90 6,90" /></svg>
+    </div>
+
+    <div class="geo geo-diamond geo-5">
+      <svg viewBox="0 0 100 100"><polygon points="50,4 96,50 50,96 4,50" /></svg>
+    </div>
+
+    <div class="geo geo-ring geo-6 small">
+      <div class="ring-face ring-front"></div>
+      <div class="ring-face ring-back"></div>
+    </div>
+
+    <div class="geo geo-tri geo-7 small blue">
+      <svg viewBox="0 0 100 100"><polygon points="50,6 94,90 6,90" /></svg>
+    </div>
+
+    <div class="geo geo-cube geo-8 small">
+      <div class="cube-face f-front"></div>
+      <div class="cube-face f-back"></div>
+      <div class="cube-face f-right"></div>
+      <div class="cube-face f-left"></div>
+      <div class="cube-face f-top"></div>
+      <div class="cube-face f-bottom"></div>
+    </div>
+
+  </div>
+
+  <!-- ===== HERO SILHOUETTE — LEFT (red / arachnid-inspired) ===== -->
+  <div class="hero-figure hero-left" id="heroLeft" aria-hidden="true">
+    <div class="hero-glow"></div>
+    <svg viewBox="0 0 200 320" class="hero-svg">
+      <defs>
+        <linearGradient id="redGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ff3b3b"/>
+          <stop offset="100%" stop-color="#7a0d0d"/>
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#redGrad)" stroke-width="2.5" opacity="0.9">
+        <path d="M100,20 C70,20 55,45 55,75 C55,105 75,120 100,120 C125,120 145,105 145,75 C145,45 130,20 100,20 Z"/>
+        <path d="M100,120 L100,220"/>
+        <path d="M100,140 L40,110 M100,140 L160,110"/>
+        <path d="M100,160 L30,200 M100,160 L170,200"/>
+        <path d="M100,220 L60,300 M100,220 L140,300"/>
+        <path d="M55,75 L10,60 M145,75 L190,60"/>
+        <path d="M70,60 Q100,45 130,60" stroke-width="1.5" opacity="0.6"/>
+        <path d="M65,90 Q100,75 135,90" stroke-width="1.5" opacity="0.6"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ===== HERO SILHOUETTE — RIGHT (gold/red / armored-inspired) ===== -->
+  <div class="hero-figure hero-right" id="heroRight" aria-hidden="true">
+    <div class="hero-glow gold"></div>
+    <svg viewBox="0 0 200 320" class="hero-svg">
+      <defs>
+        <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffd76a"/>
+          <stop offset="55%" stop-color="#ff6a3d"/>
+          <stop offset="100%" stop-color="#8a1c1c"/>
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#goldGrad)" stroke-width="3" opacity="0.9">
+        <rect x="65" y="30" width="70" height="80" rx="18"/>
+        <circle cx="100" cy="65" r="14" opacity="0.85"/>
+        <path d="M100,110 L100,200" stroke-width="10" stroke-linecap="round" opacity="0.5"/>
+        <path d="M65,120 L20,150 M135,120 L180,150"/>
+        <path d="M25,150 L15,210 M175,150 L185,210"/>
+        <path d="M80,200 L50,290 M120,200 L150,290"/>
+        <rect x="60" y="115" width="80" height="30" rx="10" opacity="0.5"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ===== MAIN GLASS CARD ===== -->
+  <main class="card" id="card">
+    <div class="card-glow"></div>
+
+    <h1 class="headline">Hi!</h1>
+
+    <p class="welcome-msg">Thank you for visiting <span class="heart">❤️</span></p>
+
+    <p class="support-text">
+      Welcome to my little corner of the internet. Thanks for coming here from Instagram.
+      Stay awesome and enjoy the experience! ✨
+    </p>
+
+    <div class="divider" aria-hidden="true"><span></span></div>
+
+    <p class="kavitha">
+      This moment glows because you came,<br>
+      my little world feels bright again.
+    </p>
+  </main>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const scene = document.getElementById("scene");
+  const card = document.getElementById("card");
+  const heroLeft = document.getElementById("heroLeft");
+  const heroRight = document.getElementById("heroRight");
+  const geoField = document.getElementById("geoField");
+  const particlesContainer = document.getElementById("particles");
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------------------------------------------------------
+     PARTICLE SYSTEM
+     --------------------------------------------------------- */
+  function createParticles(count) {
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement("div");
+      p.className = "particle";
+
+      const size = Math.random() * 3 + 1.5;
+      const left = Math.random() * 100;
+      const duration = Math.random() * 10 + 8;
+      const delay = Math.random() * 12;
+      const opacity = Math.random() * 0.5 + 0.2;
+      const driftX = (Math.random() * 80 - 40) + "px";
+
+      p.style.width = `${size}px`;
+      p.style.height = `${size}px`;
+      p.style.left = `${left}%`;
+      p.style.bottom = `-10px`;
+      p.style.setProperty("--p-op", opacity.toFixed(2));
+      p.style.setProperty("--drift-x", driftX);
+      p.style.animationDuration = `${duration}s`;
+      p.style.animationDelay = `${delay}s`;
+
+      frag.appendChild(p);
+    }
+    particlesContainer.appendChild(frag);
+  }
+
+  if (!prefersReducedMotion) {
+    const isMobile = window.matchMedia("(max-width: 640px)").matches;
+    createParticles(isMobile ? 40 : 70);
+  }
+
+  /* ---------------------------------------------------------
+     3D PARALLAX — MOUSE
+     --------------------------------------------------------- */
+  let targetRX = 0, targetRY = 0;
+  let currentRX = 0, currentRY = 0;
+  const MAX_TILT = 8;
+
+  function applyTilt() {
+    // smooth lerp toward target
+    currentRX += (targetRX - currentRX) * 0.08;
+    currentRY += (targetRY - currentRY) * 0.08;
+
+    if (card) {
+      card.style.transform =
+        `rotateX(${currentRX}deg) rotateY(${currentRY}deg) translateZ(40px)`;
+    }
+    if (heroLeft) {
+      heroLeft.style.transform =
+        `translateY(-50%) translateZ(10px) rotateY(${currentRY * 1.4}deg) translateX(${currentRY * 1.2}px)`;
+    }
+    if (heroRight) {
+      heroRight.style.transform =
+        `translateY(-50%) translateZ(10px) rotateY(${currentRY * 1.4}deg) translateX(${currentRY * 1.2}px)`;
+    }
+    if (geoField) {
+      geoField.style.transform =
+        `translateX(${currentRY * -2.5}px) translateY(${currentRX * -2.5}px) rotateX(${currentRX * 0.3}deg) rotateY(${currentRY * 0.3}deg)`;
+    }
+
+    requestAnimationFrame(applyTilt);
+  }
+
+  if (!prefersReducedMotion) {
+    scene.addEventListener("mousemove", (e) => {
+      const { innerWidth: w, innerHeight: h } = window;
+      const x = (e.clientX / w) * 2 - 1; // -1 to 1
+      const y = (e.clientY / h) * 2 - 1; // -1 to 1
+
+      targetRY = x * MAX_TILT;
+      targetRX = -y * MAX_TILT;
+    });
+
+    scene.addEventListener("mouseleave", () => {
+      targetRX = 0;
+      targetRY = 0;
+    });
+
+    requestAnimationFrame(applyTilt);
+  }
+
+  /* ---------------------------------------------------------
+     TOUCH PARALLAX (lightweight, mobile)
+     --------------------------------------------------------- */
+  if (!prefersReducedMotion) {
+    scene.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!e.touches || !e.touches.length) return;
+        const touch = e.touches[0];
+        const { innerWidth: w, innerHeight: h } = window;
+        const x = (touch.clientX / w) * 2 - 1;
+        const y = (touch.clientY / h) * 2 - 1;
+
+        targetRY = x * (MAX_TILT * 0.6);
+        targetRX = -y * (MAX_TILT * 0.6);
+      },
+      { passive: true }
+    );
+
+    scene.addEventListener("touchend", () => {
+      targetRX = 0;
+      targetRY = 0;
+    });
+  }
+});
+
+</script>
+</body>
+</html>
